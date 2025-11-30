@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" id="profile"></div>
+
+  <script>
+    async function loadUser() {
+      const res = await fetch("/api/me");
+      const data = await res.json();
+
+      if (!data.loggedIn) {
+        document.getElementById("profile").innerHTML = `
+          <h2>You are not logged in.</h2>
+          <a href="/">Return Home</a>
+        `;
+        return;
+      }
+
+      const user = data.user;
+
+      document.getElementById("profile").innerHTML = `
+        <img class="avatar" src="${user.picture}" />
+        <h2>${user.name}</h2>
+        <p>User ID: ${user.sub}</p>
+        <a href="/logout" class="logout-btn">Logout</a>
+      `;
+    }
+
+    loadUser();
+  </script>
+</body>
+</html>
